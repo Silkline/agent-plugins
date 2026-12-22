@@ -1,0 +1,15 @@
+{
+  "name": "silkline",
+  "description": "Silkline's plugins for Claude.",
+  "owner": {
+    "name": "Silkline",
+    "url": "https://silkline.ai"
+  },
+  "plugins": [
+    {
+      "name": "silkline",
+      "source": "./plugins/silkline",
+      "description": "Connects Claude to Silkline through Silkline's MCP server."
+    }
+  ]
+}

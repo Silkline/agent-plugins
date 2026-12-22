@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "silkline": {
+      "type": "http",
+      "url": "https://app.silkline.ai/api/mcp"
+    }
+  }
+}
