@@ -1,7 +1,7 @@
 {
   "name": "silkline",
   "displayName": "Silkline",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Connects Claude to Silkline, the supply chain and procurement platform, through Silkline's MCP server.",
   "author": {
     "name": "Silkline",
@@ -17,5 +17,7 @@
     "mcp"
   ],
   "icon": "./assets/icon.png",
-  "privacyPolicyUrl": "https://silkline.ai/privacy-policy"
+  "documentationUrl": "https://github.com/Silkline/agent-plugins/blob/main/plugins/silkline/README.md",
+  "privacyPolicyUrl": "https://silkline.ai/privacy-policy",
+  "termsOfServiceUrl": "https://silkline.ai/term-of-use"
 }
