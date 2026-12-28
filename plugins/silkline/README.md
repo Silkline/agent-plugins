@@ -8,8 +8,7 @@ works in the Claude app (chat and Cowork) and in Claude Code.
 Silkline's MCP server is in early access, for the organizations Silkline has
 turned it on for. Its tools read Silkline as you, seeing only what you can see
 in Silkline: `get_current_user` shows who you're signed in as,
-`introspect_schema` finds the data, and `execute_query` runs read-only
-queries.
+`introspect_schema` finds the data, and `run_query` runs read-only queries.
 
 You can add Silkline to Claude in two ways. Choose one, not both, or Claude
 sees every Silkline tool twice:
@@ -87,5 +86,23 @@ be on for your organization yet. Email
 
 ## Privacy
 
-Silkline's [privacy policy](https://silkline.ai/privacy-policy) covers the data
-Claude reads through this plugin.
+The plugin itself stores nothing and connects only to Silkline's MCP server.
+Through that server, Claude can read your name and email address, and any
+Silkline data you can see, including supplier contacts.
+
+Silkline uses [PostHog](https://posthog.com), an analytics provider, to run and
+improve the MCP server:
+
+- **To check your access,** Silkline sends PostHog your user ID, email address
+  and organization ID.
+- **To see how the server is used,** Silkline sends PostHog a record of each
+  connection and tool call: the tool's name, how long the call took, whether it
+  failed and the type of error, the name and version of the AI app, and the AI
+  model if the app sends it. Each record is linked to your user and
+  organization IDs. FedRAMP organizations are left out.
+
+Silkline doesn't send PostHog your queries, their results or the text of error
+messages. Silkline's own logs include the text of the queries Claude runs.
+Usage records and logs are kept for up to 3 years.
+
+See also Silkline's [privacy policy](https://silkline.ai/privacy-policy).
