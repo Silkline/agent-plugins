@@ -17,5 +17,7 @@
     "mcp"
   ],
   "icon": "./assets/icon.png",
-  "privacyPolicyUrl": "https://silkline.ai/privacy-policy"
+  "documentationUrl": "https://github.com/Silkline/agent-plugins/blob/main/plugins/silkline/README.md",
+  "privacyPolicyUrl": "https://silkline.ai/privacy-policy",
+  "termsOfServiceUrl": "https://silkline.ai/term-of-use"
 }
