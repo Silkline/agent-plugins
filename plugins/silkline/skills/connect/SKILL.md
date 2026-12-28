@@ -15,7 +15,7 @@ description: Checks that Claude is connected to Silkline and helps the user sign
      the Silkline plugin, and connect Silkline under **Connectors**. On a Team
      or Enterprise plan, an Owner may need to add the connector for the
      organization first.
-   - In Claude Code: run `/mcp`, choose `plugin:silkline:silkline`, and sign
+   - In Claude Code: open the list of MCP servers, choose Silkline, and sign
      in.
 
    Either way, signing in opens Silkline's login page in the browser, and a

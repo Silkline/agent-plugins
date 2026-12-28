@@ -1,88 +1,43 @@
 # Silkline for Claude
 
-This plugin connects Claude to [Silkline](https://silkline.ai), the supply
-chain and procurement platform. It adds Silkline's MCP server as a connector
-and a skill that checks the connection and walks you through signing in. It
-works in the Claude app (chat and Cowork) and in Claude Code.
+This plugin connects Claude to Silkline, the supply chain and procurement
+platform. It adds Silkline's MCP server as a connector, and a skill that checks
+the connection and helps you sign in. It works in the Claude app (chat and
+Cowork) and in Claude Code.
 
-Silkline's MCP server is in early access, for the organizations Silkline has
-turned it on for. Its tools read Silkline as you, seeing only what you can see
-in Silkline: `get_current_user` shows who you're signed in as,
-`introspect_schema` finds the data, and `run_query` runs read-only queries.
+Claude reads Silkline as you, and sees only what you can see in Silkline. It
+can't create, edit or delete Silkline records.
 
-You can add Silkline to Claude in two ways. Choose one, not both, or Claude
-sees every Silkline tool twice:
+## What you can ask
 
-- **The plugin** adds the connector and the `connect` skill.
-- **The connector on its own** adds Silkline's MCP server by its URL.
+- "Which of my open orders are late, and who are the suppliers?"
+- "Compare the quotes we received for this part."
+- "Summarize our recent purchasing with this supplier before my meeting."
 
-## Install the plugin
+## What it adds
 
-In the Claude app, on the web or desktop:
+The connector has three read-only tools:
 
-1. Open **Customize > Plugins**.
-2. Choose **Add marketplace** and enter `Silkline/agent-plugins`.
-3. Install **Silkline**.
-4. Open the plugin's **Connectors** tab and connect Silkline.
+- **Get current user** shows who you're signed in as, and which organization
+  Claude acts in.
+- **Introspect schema** finds the data you can ask about.
+- **Run query** reads that data.
 
-To install without GitHub, zip the contents of the `plugins/silkline` folder,
-so that `.claude-plugin/` is at the top of the zip. Then choose
-**Add > Upload plugin** on the same page.
+The **connect** skill checks that Claude is connected to Silkline, and tells you
+how to sign in if it isn't.
 
-In Claude Code:
+## What you need
 
-```sh
-claude plugin marketplace add Silkline/agent-plugins
-claude plugin install silkline@silkline
-```
+You need a Silkline account in an organization that has Silkline's MCP server
+turned on. The server is in early access. The first time Claude uses Silkline,
+you sign in with your Silkline account. If you belong to several organizations,
+Silkline asks which one Claude acts in.
 
-## Add only the connector
+If you sign in but Claude can't reach Silkline, the server may not be on for
+your organization yet. Email support@silkline.ai.
 
-Until Silkline is listed in Claude's connector directory, add its MCP server as
-a custom connector, with this URL:
-
-```text
-https://app.silkline.ai/api/mcp
-```
-
-In the Claude app, on the web or desktop:
-
-1. Open **Customize > Connectors**.
-2. Choose **Add**, then **Add custom connector**.
-3. Name it `Silkline`, enter the URL, and choose **Add**. Keep the sign-in
-   settings Claude detects.
-4. Choose **Connect** and sign in to Silkline.
-
-On a Team or Enterprise plan, an Owner adds the connector for the whole
-organization instead. They open **Organization settings > Connectors**, choose
-**Add**, pick the custom connector (type **Web** if asked), enter the URL, and
-choose **Add**. Members then open **Customize > Connectors** and choose
-**Connect** on Silkline.
-
-In Claude Code:
-
-```sh
-claude mcp add --transport http silkline https://app.silkline.ai/api/mcp
-```
-
-## Sign in
-
-The first time Claude uses Silkline, you sign in with your Silkline account.
-If you belong to several organizations, Silkline asks which one Claude acts
-in.
-
-- **Claude app:** choose **Connect** on Silkline, under the plugin's
-  **Connectors** tab or under **Customize > Connectors**. If Claude doesn't use
-  Silkline in a chat, turn it on under **+ > Connectors**.
-- **Claude Code:** run `/mcp`, choose Silkline (`plugin:silkline:silkline` for
-  the plugin), and sign in in the browser window that opens.
-
-Then ask Claude who you're signed in to Silkline as, or run
-`/silkline:connect` in Claude Code.
-
-If you sign in but Claude can't reach Silkline, Silkline's MCP server may not
-be on for your organization yet. Email
-[support@silkline.ai](mailto:support@silkline.ai).
+Setup steps for each Claude app are in the main README of Silkline's
+agent-plugins repository on GitHub.
 
 ## Privacy
 
@@ -90,8 +45,7 @@ The plugin itself stores nothing and connects only to Silkline's MCP server.
 Through that server, Claude can read your name and email address, and any
 Silkline data you can see, including supplier contacts.
 
-Silkline uses [PostHog](https://posthog.com), an analytics provider, to run and
-improve the MCP server:
+Silkline uses PostHog, an analytics provider, to run and improve the MCP server:
 
 - **To check your access,** Silkline sends PostHog your user ID, email address
   and organization ID.
@@ -105,4 +59,4 @@ Silkline doesn't send PostHog your queries, their results or the text of error
 messages. Silkline's own logs include the text of the queries Claude runs.
 Usage records and logs are kept for up to 3 years.
 
-See also Silkline's [privacy policy](https://silkline.ai/privacy-policy).
+This plugin's directory listing links to Silkline's privacy policy.
