@@ -1,7 +1,7 @@
 {
   "name": "silkline",
   "displayName": "Silkline",
-  "version": "0.3.2",
+  "version": "0.3.4",
   "description": "Connects Claude to Silkline, the supply chain and procurement platform, through Silkline's MCP server.",
   "author": {
     "name": "Silkline",
